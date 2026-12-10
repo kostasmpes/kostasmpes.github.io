@@ -9,33 +9,41 @@
 
 <style>
 :root {
-  --bg: #080b12;
-  --surface: #101725;
-  --surface2: #151f30;
-  --blue: #4b9cff;
-  --cyan: #54d6ee;
-  --text: #edf3fc;
-  --muted: #9aa9bd;
-  --border: rgba(130,170,220,.16);
+  --bg:#080b12;
+  --surface:#101725;
+  --blue:#4b9cff;
+  --cyan:#54d6ee;
+  --text:#edf3fc;
+  --muted:#9aa9bd;
+  --border:rgba(130,170,220,.16);
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 html { scroll-behavior:smooth; }
 
 body {
   background:var(--bg);
   color:var(--text);
-  font-family:Inter,Segoe UI,Arial,sans-serif;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
   line-height:1.7;
 }
 
-a { color:inherit; text-decoration:none; }
+a {
+  color:inherit;
+  text-decoration:none;
+}
 
 .container {
   width:min(1120px,90%);
   margin:auto;
 }
+
+/* NAVIGATION */
 
 nav {
   position:sticky;
@@ -71,6 +79,8 @@ nav {
 }
 
 .nav-links a:hover { color:var(--blue); }
+
+/* HERO */
 
 .hero {
   min-height:570px;
@@ -121,6 +131,8 @@ h1 span {
   font-size:17px;
 }
 
+/* BUTTONS */
+
 .buttons {
   display:flex;
   flex-wrap:wrap;
@@ -129,6 +141,7 @@ h1 span {
 }
 
 .btn {
+  display:inline-block;
   padding:12px 23px;
   border-radius:9px;
   border:1px solid var(--border);
@@ -147,6 +160,8 @@ h1 span {
   transform:translateY(-3px);
   box-shadow:0 8px 30px rgba(50,130,255,.18);
 }
+
+/* SECTIONS */
 
 section { padding:85px 0; }
 
@@ -169,6 +184,8 @@ section { padding:85px 0; }
   max-width:650px;
   margin-bottom:35px;
 }
+
+/* ABOUT */
 
 .about-grid {
   display:grid;
@@ -196,9 +213,36 @@ section { padding:85px 0; }
   font-size:13px;
 }
 
-.info-item span {
+.info-item span { font-size:14px; }
+
+/* EDUCATION */
+
+.education {
+  display:grid;
+  gap:18px;
+}
+
+.edu-item {
+  border-left:3px solid var(--blue);
+  padding:20px 25px;
+  background:var(--surface);
+  border-radius:0 12px 12px 0;
+}
+
+.edu-item h3 { font-size:18px; }
+
+.edu-item p {
+  color:var(--muted);
   font-size:14px;
 }
+
+.edu-date {
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:700;
+}
+
+/* PROJECTS */
 
 .projects-grid {
   display:grid;
@@ -279,6 +323,8 @@ section { padding:85px 0; }
   font-weight:700;
 }
 
+/* SKILLS */
+
 .skills-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -303,30 +349,7 @@ section { padding:85px 0; }
   font-size:14px;
 }
 
-.education {
-  display:grid;
-  gap:18px;
-}
-
-.edu-item {
-  border-left:3px solid var(--blue);
-  padding:20px 25px;
-  background:var(--surface);
-  border-radius:0 12px 12px 0;
-}
-
-.edu-item h3 { font-size:18px; }
-
-.edu-item p {
-  color:var(--muted);
-  font-size:14px;
-}
-
-.edu-date {
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:700;
-}
+/* CONTACT */
 
 .contact-panel {
   text-align:center;
@@ -346,6 +369,12 @@ section { padding:85px 0; }
   margin-bottom:25px;
 }
 
+.contact-panel .buttons {
+  justify-content:center;
+}
+
+/* FOOTER */
+
 footer {
   padding:28px 0;
   border-top:1px solid var(--border);
@@ -354,18 +383,27 @@ footer {
   font-size:12px;
 }
 
+/* MOBILE */
+
 @media(max-width:750px) {
   .nav-inner {
     padding:15px 0;
     align-items:flex-start;
     flex-direction:column;
   }
+
   .nav-links { gap:14px; }
+
   .about-grid,
   .projects-grid,
-  .skills-grid { grid-template-columns:1fr; }
+  .skills-grid {
+    grid-template-columns:1fr;
+  }
+
   .hero { min-height:480px; }
+
   h1 { letter-spacing:-2px; }
+
   section { padding:60px 0; }
 }
 </style>
@@ -373,9 +411,12 @@ footer {
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
   <div class="container nav-inner">
     <a href="#home" class="logo">K<span>M</span>.</a>
+
     <div class="nav-links">
       <a href="#home">HOME</a>
       <a href="#about">ABOUT</a>
@@ -389,34 +430,61 @@ footer {
 
 <main>
 
+<!-- HOME -->
+
 <section class="hero" id="home">
   <div class="container">
-    <div class="eyebrow">Information & Communication Systems Engineer</div>
-    <h1>Konstantinos<br><span>Mavrodis.</span></h1>
+
+    <div class="eyebrow">
+      Information &amp; Communication Systems Engineer
+    </div>
+
+    <h1>
+      Konstantinos<br>
+      <span>Mavrodis.</span>
+    </h1>
+
     <p class="hero-description">
-      MSc in IoT & Next-Generation Networks.
+      MSc in IoT &amp; Next-Generation Networks.
       Interested in Machine Learning, Wireless Communications,
       Internet of Things and Software Development.
       Building technology-driven solutions through research
       and practical engineering projects.
     </p>
+
     <div class="buttons">
-      <a class="btn btn-primary" href="#projects">Explore Projects ↗</a>
-      <a class="btn" href="https://www.linkedin.com/in/konstantinos-mavrodis-23b87b1b3/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="CV.pdf" target="_blank">Download CV ↓</a>
+      <a class="btn btn-primary" href="#projects">
+        Explore Projects ↗
+      </a>
+
+      <a class="btn"
+         href="https://www.linkedin.com/in/konstantinos-mavrodis-23b87b1b3/"
+         target="_blank" rel="noopener noreferrer">
+        LinkedIn ↗
+      </a>
+
+      <a class="btn" href="CV.pdf" target="_blank">
+        Download CV ↓
+      </a>
     </div>
+
   </div>
 </section>
 
+<!-- ABOUT -->
+
 <section id="about">
   <div class="container">
+
     <div class="section-label">Introduction</div>
     <h2 class="section-title">About Me</h2>
+
     <div class="about-grid">
+
       <div class="panel">
         <p>
-          I am an Information & Communication Systems Engineer
-          with a Master's degree in IoT & Next-Generation Networks.
+          I am an Information &amp; Communication Systems Engineer
+          with a Master's degree in IoT &amp; Next-Generation Networks.
           My academic interests focus on intelligent systems,
           machine learning applications and modern wireless
           communication technologies.
@@ -426,53 +494,91 @@ footer {
           combine programming, networking and data analysis.
         </p>
       </div>
+
       <div class="panel info-list">
+
         <div class="info-item">
           <strong>FIELD</strong>
-          <span>Information & Communication Systems</span>
+          <span>Information &amp; Communication Systems</span>
         </div>
+
         <div class="info-item">
           <strong>FOCUS</strong>
           <span>IoT · Machine Learning · Wireless Networks</span>
         </div>
+
         <div class="info-item">
           <strong>LOCATION</strong>
           <span>Greece</span>
         </div>
+
         <div class="info-item">
           <strong>GITHUB</strong>
           <span>kostasmpes</span>
         </div>
+
       </div>
     </div>
   </div>
 </section>
+
+<!-- EDUCATION -->
 
 <section id="education">
   <div class="container">
+
     <div class="section-label">Academic Background</div>
     <h2 class="section-title">Education</h2>
+
     <div class="education">
-      <div class="edu-item">
-        <div class="edu-date">MASTER'S DEGREE</div>
-        <h3>IoT & Next-Generation Networks</h3>
-        <p>Department of Information & Communication Systems Engineering</p>
-        <p>University of the Aegean</p>
-      </div>
+
+      <!-- BACHELOR FIRST -->
+
       <div class="edu-item">
         <div class="edu-date">BACHELOR'S DEGREE</div>
-        <h3>Information & Communication Systems Engineering</h3>
+
+        <h3>
+          Information &amp; Communication Systems Engineering
+        </h3>
+
+        <p>
+          Department of Information &amp; Communication Systems Engineering
+        </p>
+
         <p>University of the Aegean</p>
-        <p>Bachelor Thesis: Machine Learning-Based Resource Management in Wireless Networks</p>
+
+        <p>
+          Bachelor Thesis: Machine Learning-Based Resource
+          Management in Wireless Networks
+        </p>
       </div>
+
+      <!-- MASTER SECOND -->
+
+      <div class="edu-item">
+        <div class="edu-date">MASTER'S DEGREE</div>
+
+        <h3>IoT &amp; Next-Generation Networks</h3>
+
+        <p>
+          Department of Information &amp; Communication Systems Engineering
+        </p>
+
+        <p>University of the Aegean</p>
+      </div>
+
     </div>
   </div>
 </section>
 
+<!-- PROJECTS -->
+
 <section id="projects">
   <div class="container">
+
     <div class="section-label">Selected Work</div>
     <h2 class="section-title">Featured Projects</h2>
+
     <p class="section-description">
       Academic and technical projects covering machine learning,
       wireless communications, IoT and software engineering.
@@ -480,158 +586,276 @@ footer {
 
     <div class="projects-grid">
 
+      <!-- PROJECT 1 -->
+
       <article class="project">
         <div class="project-top">
           <div class="project-icon">ML</div>
           <span class="project-type">BACHELOR THESIS</span>
         </div>
+
         <h3>Machine Learning Resource Management</h3>
-        <p>Machine learning-based resource management in wireless networks, with algorithmic experiments and data analysis.</p>
+
+        <p>
+          Machine learning-based resource management in wireless
+          networks, with algorithmic experiments and data analysis.
+        </p>
+
         <div class="tags">
           <span class="tag">Python</span>
           <span class="tag">Keras</span>
           <span class="tag">Machine Learning</span>
           <span class="tag">Wireless Networks</span>
         </div>
-        <a class="project-link" href="https://github.com/kostasmpes/machine-learning-resource-management-wireless-networks" target="_blank" rel="noopener">View Repository ↗</a>
+
+        <a class="project-link"
+           href="https://github.com/kostasmpes/machine-learning-resource-management-wireless-networks"
+           target="_blank" rel="noopener noreferrer">
+          View Repository ↗
+        </a>
       </article>
+
+      <!-- PROJECT 2 -->
 
       <article class="project">
         <div class="project-top">
           <div class="project-icon">6G</div>
           <span class="project-type">WIRELESS RESEARCH</span>
         </div>
-        <h3>JCAS – 6G Joint Communication & Sensing</h3>
-        <p>Academic work focused on joint communication and sensing technologies for next-generation wireless networks.</p>
+
+        <h3>JCAS – 6G Joint Communication &amp; Sensing</h3>
+
+        <p>
+          Academic work focused on joint communication and sensing
+          technologies for next-generation wireless networks.
+        </p>
+
         <div class="tags">
           <span class="tag">6G</span>
           <span class="tag">MIMO</span>
           <span class="tag">OFDM</span>
           <span class="tag">OTFS</span>
         </div>
-        <a class="project-link" href="https://github.com/kostasmpes/jcas-6g-joint-communication-sensing" target="_blank" rel="noopener">View Repository ↗</a>
+
+        <a class="project-link"
+           href="https://github.com/kostasmpes/jcas-6g-joint-communication-sensing"
+           target="_blank" rel="noopener noreferrer">
+          View Repository ↗
+        </a>
       </article>
+
+      <!-- PROJECT 3 -->
 
       <article class="project">
         <div class="project-top">
           <div class="project-icon">IoT</div>
           <span class="project-type">IOT</span>
         </div>
+
         <h3>IoT Communication Technologies</h3>
-        <p>Academic work exploring communication technologies and implementations for Internet of Things systems.</p>
+
+        <p>
+          Academic work exploring communication technologies
+          and implementations for Internet of Things systems.
+        </p>
+
         <div class="tags">
           <span class="tag">IoT</span>
           <span class="tag">Arduino</span>
           <span class="tag">Networking</span>
         </div>
-        <a class="project-link" href="https://github.com/kostasmpes/IoT-Communication-Technologies" target="_blank" rel="noopener">View Repository ↗</a>
+
+        <a class="project-link"
+           href="https://github.com/kostasmpes/IoT-Communication-Technologies"
+           target="_blank" rel="noopener noreferrer">
+          View Repository ↗
+        </a>
       </article>
+
+      <!-- PROJECT 4 -->
 
       <article class="project">
         <div class="project-top">
           <div class="project-icon">ES</div>
           <span class="project-type">ENGINEERING</span>
         </div>
+
         <h3>Embedded Systems</h3>
-        <p>Embedded systems coursework and practical development, including MQTT client implementation.</p>
+
+        <p>
+          Embedded systems coursework and practical development,
+          including MQTT client implementation.
+        </p>
+
         <div class="tags">
           <span class="tag">C</span>
           <span class="tag">MQTT</span>
           <span class="tag">Embedded Systems</span>
         </div>
-        <a class="project-link" href="https://github.com/kostasmpes/Embedded-Systems" target="_blank" rel="noopener">View Repository ↗</a>
+
+        <a class="project-link"
+           href="https://github.com/kostasmpes/Embedded-Systems"
+           target="_blank" rel="noopener noreferrer">
+          View Repository ↗
+        </a>
       </article>
+
+      <!-- PROJECT 5 -->
 
       <article class="project">
         <div class="project-top">
           <div class="project-icon">SN</div>
           <span class="project-type">NETWORKS</span>
         </div>
+
         <h3>Sensor Networks</h3>
-        <p>Programming and experimentation related to wireless sensor networks.</p>
+
+        <p>
+          Programming and experimentation related to wireless
+          sensor networks.
+        </p>
+
         <div class="tags">
           <span class="tag">Python</span>
           <span class="tag">Sensors</span>
           <span class="tag">Networks</span>
         </div>
-        <a class="project-link" href="https://github.com/kostasmpes/Sensor-Networks" target="_blank" rel="noopener">View Repository ↗</a>
+
+        <a class="project-link"
+           href="https://github.com/kostasmpes/Sensor-Networks"
+           target="_blank" rel="noopener noreferrer">
+          View Repository ↗
+        </a>
       </article>
+
+      <!-- PROJECT 6 -->
 
       <article class="project">
         <div class="project-top">
           <div class="project-icon">AI</div>
           <span class="project-type">MACHINE LEARNING</span>
         </div>
+
         <h3>Machine Learning</h3>
-        <p>Academic programming exercises and implementations related to machine learning techniques.</p>
+
+        <p>
+          Academic programming exercises and implementations
+          related to machine learning techniques.
+        </p>
+
         <div class="tags">
           <span class="tag">Python</span>
           <span class="tag">Data Science</span>
           <span class="tag">ML</span>
         </div>
-        <a class="project-link" href="https://github.com/kostasmpes/machine-learning" target="_blank" rel="noopener">View Repository ↗</a>
+
+        <a class="project-link"
+           href="https://github.com/kostasmpes/machine-learning"
+           target="_blank" rel="noopener noreferrer">
+          View Repository ↗
+        </a>
       </article>
 
     </div>
   </div>
 </section>
 
+<!-- SKILLS -->
+
 <section id="skills">
   <div class="container">
+
     <div class="section-label">Technical Expertise</div>
     <h2 class="section-title">Technical Skills</h2>
+
     <p class="section-description">
       Technologies and tools related to my academic
       background and engineering interests.
     </p>
 
     <div class="skills-grid">
+
       <div class="skill-box">
         <h3>Programming</h3>
-        <p>Python · C · C++ · Java · JavaScript · SQL · R · MATLAB</p>
+        <p>
+          Python · C · C++ · Java · JavaScript · SQL · R · MATLAB
+        </p>
       </div>
+
       <div class="skill-box">
         <h3>Machine Learning</h3>
-        <p>TensorFlow · PyTorch · Scikit-learn · Pandas · NumPy</p>
+        <p>
+          TensorFlow · PyTorch · Scikit-learn · Pandas · NumPy
+        </p>
       </div>
+
       <div class="skill-box">
-        <h3>IoT & Networking</h3>
-        <p>MQTT · TCP/IP · Arduino · IoT · Telecommunications</p>
+        <h3>IoT &amp; Networking</h3>
+        <p>
+          MQTT · TCP/IP · Arduino · IoT · Telecommunications
+        </p>
       </div>
+
       <div class="skill-box">
         <h3>Wireless Communications</h3>
-        <p>MIMO · OFDM · OTFS · JCAS / ISAC · 5G / 6G</p>
+        <p>
+          MIMO · OFDM · OTFS · JCAS / ISAC · 5G / 6G
+        </p>
       </div>
+
       <div class="skill-box">
-        <h3>Tools & Platforms</h3>
-        <p>Linux · Jupyter Notebook · SAP S/4HANA · Excel</p>
+        <h3>Tools &amp; Platforms</h3>
+        <p>
+          Linux · Jupyter Notebook · SAP S/4HANA · Excel
+        </p>
       </div>
+
       <div class="skill-box">
         <h3>Development</h3>
-        <p>Software Development · Data Analysis · Embedded Systems</p>
+        <p>
+          Software Development · Data Analysis · Embedded Systems
+        </p>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- CONTACT -->
+
 <section id="contact">
   <div class="container">
+
     <div class="contact-panel">
+
       <div class="section-label">Get In Touch</div>
+
       <h2>Let's Connect.</h2>
+
       <p>
         Interested in technology, engineering and new opportunities.
         Feel free to connect with me.
       </p>
-      <div class="buttons" style="justify-content:center">
+
+      <div class="buttons">
+
         <a class="btn btn-primary"
            href="https://www.linkedin.com/in/konstantinos-mavrodis-23b87b1b3/"
-           target="_blank" rel="noopener">LinkedIn ↗</a>
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
         <a class="btn"
            href="https://github.com/kostasmpes"
-           target="_blank" rel="noopener">GitHub ↗</a>
+           target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+
         <a class="btn"
-           href="mailto:kostantinosmavrodis@gmail.com">Email Me ✉</a>
+           href="mailto:kostantinosmavrodis@gmail.com">
+          Email Me ✉
+        </a>
+
       </div>
     </div>
   </div>
@@ -639,11 +863,13 @@ footer {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   <div class="container">
     © 2026 Konstantinos Mavrodis · Personal Portfolio
     <br>
-    Designed & Developed with HTML and CSS.
+    Designed &amp; Developed with HTML and CSS.
   </div>
 </footer>
 
